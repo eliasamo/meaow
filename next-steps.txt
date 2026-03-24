@@ -1,0 +1,87 @@
+================================================================
+MEAOW — DEPLOYMENT INSTRUCTIONS
+================================================================
+Goal: Deploy the app online so one friend can install it on
+their iPhone as a PWA (home screen app, no App Store needed).
+================================================================
+
+
+----------------------------------------------------------------
+STEP 1 — Push code to GitHub
+----------------------------------------------------------------
+The app needs to be on GitHub so Railway can deploy it.
+
+1. Go to https://github.com and create a new repository
+   - Name it: meaow (or whatever you like)
+   - Set it to Private
+   - Do NOT initialise with a README
+
+2. In the terminal, from the project folder, run:
+
+     git remote add origin https://github.com/YOUR_USERNAME/meaow.git
+     git add .
+     git commit -m "Add PWA setup and app features"
+     git push -u origin main
+
+   (Replace YOUR_USERNAME with your GitHub username)
+
+
+----------------------------------------------------------------
+STEP 2 — Deploy on Railway
+----------------------------------------------------------------
+Railway is a free hosting platform that supports SQLite.
+
+1. Go to https://railway.app and sign up (use GitHub login)
+
+2. Click "New Project" → "Deploy from GitHub repo"
+   - Select the meaow repository
+   - Railway will detect it's a Next.js app automatically
+
+3. Once deployed, go to the project settings:
+   - Click "Variables" and add:
+       JWT_SECRET = (any long random string, e.g. "meaow-super-secret-key-2024")
+   - This is needed for login/auth to work in production
+
+4. Add a Persistent Volume so the database survives restarts:
+   - In the Railway project, click "Add Volume"
+   - Mount path: /app
+   - This ensures meaow.db is not wiped on redeploy
+
+5. Go to "Settings" → "Networking" → "Generate Domain"
+   - This gives you a public URL like: meaow-production.up.railway.app
+
+6. Visit that URL in a browser — the app should be live.
+
+
+----------------------------------------------------------------
+STEP 3 — How your friend installs it on iPhone
+----------------------------------------------------------------
+Once the app is live at its Railway URL:
+
+1. Send your friend the URL (e.g. meaow-production.up.railway.app)
+
+2. They open the link in Safari on iPhone
+   (must be Safari — Chrome on iPhone won't show the install option)
+
+3. Tap the Share button at the bottom of Safari
+   (the box with an arrow pointing up)
+
+4. Scroll down and tap "Add to Home Screen"
+
+5. Tap "Add" in the top right corner
+
+Done! The Meaow app will appear on their home screen with the
+pink cat icon, and opens full screen just like a real app.
+
+
+----------------------------------------------------------------
+NOTES FOR CLAUDE (give this whole file back to continue)
+----------------------------------------------------------------
+- PWA files already added: public/icon.svg, public/manifest.json
+- layout.tsx already updated with Viewport + appleWebApp metadata
+- App uses better-sqlite3 (SQLite), so Vercel will NOT work
+- Railway is the right host — supports native Node modules + volumes
+- DB file path is ./meaow.db (project root / Railway volume at /app)
+- Stack: Next.js App Router, TypeScript, Tailwind v4, better-sqlite3
+- JWT_SECRET env var must be set on Railway for auth to work
+================================================================

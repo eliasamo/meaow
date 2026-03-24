@@ -1,0 +1,4 @@
+To run: 
+1. Open a new Terminal within the project
+2. activate the source /Users/elias/.nvm/nvm.sh
+3. run npm run dev 

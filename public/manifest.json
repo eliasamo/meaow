@@ -1,0 +1,25 @@
+{
+  "name": "Meaow",
+  "short_name": "Meaow",
+  "description": "A cozy cat-themed self-care space",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffe0ee",
+  "theme_color": "#ff4d95",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

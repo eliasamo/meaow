@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d95"/>
+      <stop offset="100%" stop-color="#ffb3d1"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fff0f6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+
+  <!-- Subtle inner glow -->
+  <rect width="512" height="512" rx="120" fill="rgba(255,255,255,0.12)"/>
+
+  <!-- Left ear -->
+  <polygon points="128,220 168,96 228,212" fill="url(#face)"/>
+  <!-- Left inner ear -->
+  <polygon points="146,210 168,128 200,208" fill="#ffb3d1"/>
+
+  <!-- Right ear -->
+  <polygon points="284,212 344,96 384,220" fill="url(#face)"/>
+  <!-- Right inner ear -->
+  <polygon points="312,208 344,128 366,210" fill="#ffb3d1"/>
+
+  <!-- Head / face circle -->
+  <ellipse cx="256" cy="306" rx="162" ry="148" fill="url(#face)"/>
+
+  <!-- Left eye -->
+  <ellipse cx="204" cy="272" rx="22" ry="24" fill="#2d1040"/>
+  <circle cx="213" cy="264" r="7" fill="white"/>
+
+  <!-- Right eye -->
+  <ellipse cx="308" cy="272" rx="22" ry="24" fill="#2d1040"/>
+  <circle cx="317" cy="264" r="7" fill="white"/>
+
+  <!-- Nose -->
+  <ellipse cx="256" cy="316" rx="12" ry="9" fill="#ff4d95"/>
+
+  <!-- Mouth -->
+  <path d="M244 325 Q256 340 268 325" stroke="#ff4d95" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Left whiskers -->
+  <line x1="148" y1="310" x2="236" y2="316" stroke="rgba(255,77,149,0.45)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="148" y1="326" x2="236" y2="323" stroke="rgba(255,77,149,0.45)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Right whiskers -->
+  <line x1="276" y1="316" x2="364" y2="310" stroke="rgba(255,77,149,0.45)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="276" y1="323" x2="364" y2="326" stroke="rgba(255,77,149,0.45)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Left blush -->
+  <ellipse cx="178" cy="336" rx="28" ry="18" fill="#ff80b3" opacity="0.32"/>
+  <!-- Right blush -->
+  <ellipse cx="334" cy="336" rx="28" ry="18" fill="#ff80b3" opacity="0.32"/>
+</svg>
