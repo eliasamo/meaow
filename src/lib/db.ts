@@ -1,7 +1,11 @@
 import Database from "better-sqlite3";
+import fs from "fs";
 import path from "path";
 
-const DB_PATH = path.join(process.cwd(), "meaow.db");
+const configuredDbPath = process.env.DB_PATH?.trim();
+const DB_PATH = configuredDbPath && configuredDbPath.length > 0
+  ? configuredDbPath
+  : path.join(process.cwd(), "meaow.db");
 
 const globalForDb = global as unknown as { _meaowDb: Database.Database | undefined };
 
@@ -62,6 +66,7 @@ function initSchema(db: Database.Database): void {
 
 export default function getDb(): Database.Database {
   if (!globalForDb._meaowDb) {
+    fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
     globalForDb._meaowDb = new Database(DB_PATH);
     globalForDb._meaowDb.pragma("journal_mode = WAL");
     globalForDb._meaowDb.pragma("foreign_keys = ON");
